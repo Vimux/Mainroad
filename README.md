@@ -64,11 +64,6 @@ googleAnalytics = "" # DEPRECATED! Use .Services.googleAnalytics.ID
 [services.googleAnalytics]
   ID = "" # Enable Google Analytics by entering your tracking ID
 
-[Author] # Used in authorbox
-  name = "John Doe"
-  bio = "John Doe's true identity is unknown. Maybe he is a successful blogger or writer. Nobody knows it."
-  avatar = "img/avatar.png"
-
 [Params]
   description = "John Doe's Personal blog about everything" # Site description. Used in meta description
   copyright = "John Doe" # Footer copyright holder, otherwise will use site title
@@ -92,6 +87,11 @@ googleAnalytics = "" # DEPRECATED! Use .Services.googleAnalytics.ID
   # DEPRECATED PARAMS
   subtitle = "" # Deprecated in favor of .Site.Params.logo.subtitle
   highlightColor = "" # Deprecated in favor of .Site.Params.style.vars.highlightColor
+
+[Params.author] # Used in authorbox and post meta
+  name = "John Doe"
+  bio = "John Doe's true identity is unknown. Maybe he is a successful blogger or writer. Nobody knows it."
+  avatar = "img/avatar.png"
 
 [Params.style.vars]
   highlightColor = "#e22d30" # Override highlight color
@@ -158,6 +158,10 @@ googleAnalytics = "" # DEPRECATED! Use .Services.googleAnalytics.ID
 
 For more information about all available standard configuration settings, please read
 [All Hugo Configuration Settings](https://gohugo.io/getting-started/configuration/#all-configuration-settings).
+
+**Migration note:** Following the removal of `.Site.Author` in Hugo v0.156.0, Mainroad now reads author information from
+`[Params.author]`. If your site configuration still uses `[Author]`, rename it to `[Params.author]`, keeping the `name`,
+`bio`, and `avatar` keys.
 
 ### Front Matter example
 
